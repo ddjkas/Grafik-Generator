@@ -1,0 +1,195 @@
+/* =========================================================
+   1. ЦВЕТОВАЯ ПАЛИТРА САЙТА (CSS-ПЕРЕМЕННЫЕ)
+   Здесь собраны все основные цвета. Поменяешь здесь — 
+   цвет обновится сразу на всём сайте.
+   ========================================================= */
+:root {
+    --bg-main: #0b0f19;         /* Главный тёмно-синий фон всей страницы */
+    --bg-sidebar: #111827;      /* Фон левой боковой панели меню */
+    --bg-card: #151e32;         /* Фон карточек, окна графика и строки ввода */
+    --border: rgba(255, 255, 255, 0.1); /* Тонкая полупрозрачная рамка */
+    --accent: #3b82f6;          /* Фирменный синий цвет кнопок и активных вкладок */
+    --accent-hover: #2563eb;    /* Цвет синей кнопки при наведении курсора */
+    --text-main: #f8fafc;       /* Основной белый текст */
+    --text-muted: #94a3b8;      /* Приглушённый серый текст для подписей */
+}
+
+/* =========================================================
+   2. БАЗОВЫЕ НАСТРОЙКИ СТРАНИЦЫ
+   Убираем стандартные отступы браузера и делим экран на 2 колонки:
+   слева меню, справа рабочая область.
+   ========================================================= */
+* {
+    box-sizing: border-box; /* Чтобы рамки и отступы не раздували блоки */
+}
+body {
+    margin: 0;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;          /* Ставит левую панель и правую часть в один ряд */
+    height: 100vh;          /* Растягивает сайт ровно на 100% высоты экрана */
+    overflow: hidden;       /* Убирает лишнюю прокрутку всей страницы */
+}
+
+/* =========================================================
+   3. ЛЕВАЯ БОКОВАЯ ПАНЕЛЬ НАВИГАЦИИ (SIDEBAR)
+   Узкая колонка слева с иконками вкладок, как на твоём макете.
+   ========================================================= */
+.sidebar {
+    width: 112px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Верхние кнопки прижимает вверх, Профиль — вниз */
+    padding: 18px 8px;
+}
+.nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;              /* Расстояние между верхними кнопками меню */
+}
+.side-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    border-radius: 14px;
+    padding: 12px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;   /* Плавная анимация при наведении и нажатии */
+}
+.side-btn .icon {
+    font-size: 22px;        /* Размер эмодзи-иконок в меню */
+}
+.side-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+}
+.side-btn.active {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: var(--accent);   /* Подсветка текущей открытой вкладки */
+}
+
+/* =========================================================
+   4. ПРАВАЯ РАБОЧАЯ ОБЛАСТЬ И ВЕРХНЯЯ ШАПКА (TOPBAR)
+   Здесь находится логотип Graf.com и кнопка скачивания PNG.
+   ========================================================= */
+.workspace {
+    flex: 1;                /* Занимает всё оставшееся место справа от меню */
+    display: flex;
+    flex-direction: column;
+    padding: 16px 24px 20px 24px;
+    overflow-y: auto;       /* Включает прокрутку внутри рабочей области, если много карточек */
+}
+.topbar {
+    display: flex;
+    justify-content: space-between; /* Логотип слева, кнопка скачать справа */
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+}
+.brand {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+.brand span {
+    color: var(--accent);   /* Выделяет синим часть ".com" в логотипе */
+}
+
+/* =========================================================
+   5. БОЛЬШОЕ ОКНО ДЛЯ ГРАФИКА (CHART BOX)
+   Главный прямоугольник по центру экрана с холстом Chart.js.
+   ========================================================= */
+.chart-box {
+    flex: 1;                /* Растягивает окно графика на всю доступную высоту */
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 360px;
+}
+.chart-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+.canvas-wrap {
+    flex: 1;
+    position: relative;     /* Нужно для корректного масштабирования графика Chart.js */
+    width: 100%;
+}
+
+/* =========================================================
+   6. НИЖНЯЯ СТРОКА ВВОДА ("ОПИШИТЕ САМ ГРАФИК")
+   Поле для текстового запроса и кнопка "Построить" внизу экрана.
+   ========================================================= */
+.prompt-bar {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 8px 10px;
+}
+.prompt-bar input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 15px;
+    padding: 8px 10px;
+    outline: none;          /* Убирает стандартную синюю обводку браузера при клике */
+}
+.btn-build {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.btn-build:hover {
+    background: var(--accent-hover);
+}
+
+/* =========================================================
+   7. ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК И КАРТОЧКИ СПИСКА
+   Скрывает неактивные вкладки и оформляет строки в "Мои графики" и "Поиск".
+   ========================================================= */
+.view-panel {
+    display: none;          /* По умолчанию все вкладки скрыты */
+    flex: 1;
+    flex-direction: column;
+}
+.view-panel.active {
+    display: flex;          /* Показывается только та вкладка, у которой есть класс active */
+}
+.saved-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+.saved-item:hover {
+    border-color: var(--accent); /* Подсветка рамки карточки при наведении мыши */
+}

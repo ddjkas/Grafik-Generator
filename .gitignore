@@ -1,0 +1,8 @@
+.env
+env
+config.php
+*.db
+*.sqlite
+.vscode/
+Thumbs.db
+.DS_Store
